@@ -1,6 +1,40 @@
 {
   "entries": [
     {
+      "version": "26b09",
+      "date": "2026-12-17",
+      "highlights": {
+        "en": [
+          "Added four native applications: Photos, Font Viewer, a Debian package installer and a redesigned Music Player, plus a rebuilt App Store and Clock.",
+          "The SDK gains control-level liquid glass, interruptible spring motion in ui/motion.h, shared sidebar controls and the ext-background-effect-v1 protocol.",
+          "The compositor delivers the first Stage Manager slice, LookPack support and complete launcher folders.",
+          "Fixed the ISO build chain (Broadcom -33 pin and BUILD_ID validation), the first-boot account-creation stall and first-setup black screen.",
+          "Flatpak applications now appear in menus; workspace-wide version rotation was applied and downloads moved to OneDrive and Google Drive."
+        ],
+        "zh-CN": [
+          "新增照片、字体查看器、Debian 软件包安装器与重设计的音乐播放器四个原生应用，并重做应用商店与时钟界面。",
+          "SDK 引入控件级液态玻璃、ui/motion.h 可中断弹簧动效、共享侧栏控件与 ext-background-effect-v1 协议。",
+          "合成器交付 Stage Manager 首个实现切片、LookPack 基础与完善的启动台文件夹。",
+          "修复 ISO 构建链路（Broadcom -33 与 BUILD_ID 校验）、首次设置账户创建卡住与会话黑屏。",
+          "修复 Flatpak 应用进不了菜单；执行全仓库版本轮转，下载改为 OneDrive 与 Google Drive 发布。"
+        ],
+        "zh-TW": [
+          "新增照片、字型檢視器、Debian 套件安裝器與重新設計的音樂播放器四個原生應用程式，並重做應用程式商店與時鐘介面。",
+          "SDK 引入控制項級液態玻璃、ui/motion.h 可中斷彈簧動效、共享側欄控制項與 ext-background-effect-v1 協定。",
+          "合成器交付 Stage Manager 首個實作切片、LookPack 基礎與完善的啟動台資料夾。",
+          "修復 ISO 構建鏈路（Broadcom -33 與 BUILD_ID 校驗）、首次設定帳戶建立停滯與工作階段黑屏。",
+          "修復 Flatpak 應用程式進不了選單；執行全儲存庫版本輪轉，下載改為 OneDrive 與 Google Drive 發布。"
+        ],
+        "ja": [
+          "写真、フォントビューワー、Debian パッケージインストーラー、再設計されたミュージックプレイヤーの 4 つのネイティブアプリを追加し、App Store と時計も作り直しました。",
+          "SDK にコントロールレベルのリキッドガラス、ui/motion.h の中断可能なスプリング、共有サイドバー、ext-background-effect-v1 プロトコルを導入しました。",
+          "コンポジターが Stage Manager の初実装、LookPack 基盤、完成したランチャーフォルダーを提供します。",
+          "ISO ビルドチェーン（Broadcom -33 と BUILD_ID 検証）、初回セットアップのアカウント作成停滞と黒画面を修正しました。",
+          "Flatpak アプリがメニューに表示されない問題を修正。ワークスペース全体のバージョンローテーションを実施し、ダウンロードを OneDrive と Google Drive に変更しました。"
+        ]
+      }
+    },
+    {
       "version": "26b08",
       "date": "2026-11-25",
       "highlights": {

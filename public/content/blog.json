@@ -1,11 +1,28 @@
-
 [
+  {
+    "slug": "lingmo-os-5-0-26b09",
+    "title": "Lingmo OS 5.0 26b09 正式发布",
+    "date": "2026-12-17",
+    "author": "Lingmo OS Team",
+    "tags": [
+      "release",
+      "lingmo-os",
+      "lithium"
+    ],
+    "excerpt": "Lingmo OS 5.0 26b09（Lithium）现已发布。本批次新增四个原生应用，重构 SDK 的液态玻璃与弹簧动效体系，交付 Stage Manager 首个实现，并修复了让 ISO 无法产出的构建链路问题。",
+    "cover": "news",
+    "content": "Lingmo OS 5.0 26b09（Lithium）现已发布。这是 26b08 之后的一次大范围更新，覆盖原生应用、SDK、合成器、安装与构建链路。\n\n原生应用方面，新增照片应用 lingmo-photos（SQLite 索引、时间线、相册、查看器与编辑面板）、字体查看器 lingmo-font-viewer、原生 Debian 软件包安装器 lingmo-package-installer（PackageKit D-Bus 交互事务与图形授权），并全面重设计了音乐播放器。应用商店按参考商店重做界面并引入来源标记体系，时钟改为无侧栏四页布局，世界时钟使用 Natural Earth 地图与晨昏线。\n\nSDK 引入控件级液态玻璃、ui/motion.h 可中断弹簧动效、共享侧栏控件 SidebarList/SidebarItem 与 NavigationButtons，并新增 ext-background-effect-v1 协议副本。合成器交付 Stage Manager 首个实现切片、LookPack 基础与完善的启动台文件夹，外壳动效也收上控件层同一套弹簧数值。\n\n安装与构建链路修复是本批次能够产出的关键：完成页账户创建卡住、首次设置会话黑屏、ISO 构建中的 Broadcom 驱动固定版本失效与 BUILD_ID 校验失败均已解决；账户创建移到首次设置，安装期不再创建用户。此外修复了 Flatpak 应用进不了菜单（XDG_DATA_DIRS 从未被读取）、设置搜索框下方亮带与 Liquid Glass 按钮洋红色背景等问题。\n\n镜像为 lingmoOS-5.0-unstable-26b09-desktop-amd64.iso，3.06 GiB（3.29 GB），SHA-256 为 f4185306101cc89da24328050aa3d3a35f6ec03a72157006b67243f8adf87494。ISO 通过 OneDrive 与 Google Drive 两个网盘文件夹发布，请同时下载 sha256sum.txt 并校验。Stage Manager、LookPack 与不可变镜像流水线的真机、多显示器与 GPU 验收仍在继续。"
+  },
   {
     "slug": "lingmo-os-5-0-26b08",
     "title": "Lingmo OS 5.0 26b08 正式发布",
     "date": "2026-11-28",
     "author": "Lingmo OS Team",
-    "tags": ["release", "lingmo-os", "lithium"],
+    "tags": [
+      "release",
+      "lingmo-os",
+      "lithium"
+    ],
     "excerpt": "Lingmo OS 5.0 26b08（Lithium）现已发布。本次更新带来了全新的高效模式界面、控件样式选择、Stage Manager 设置，以及内核、系统组件和基础应用的多项更新与优化。",
     "cover": "news",
     "content": "Lingmo OS 5.0 26b08（Lithium）现已发布。本次更新进一步完善了桌面环境与系统应用体验，带来多项新功能、组件更新和问题修复。\n\n本次版本新增高效模式界面、控件样式选择，并在系统设置中加入 Stage Manager 开关，支持即时应用用户偏好设置。同时，更新页面新增重新检查操作，让用户能够更方便地检查系统更新。\n\n系统组件方面，内核更新至 7.3.4，基础系统升级至 Debian 13.8，Aurora 软件包管理器更新至 1.2.3。「照片」和「时钟」应用也获得了更新。\n\n桌面体验方面，Stage Manager 卡片经过进一步优化，采用完整卡片缩略图、应用图标叠加和交替倾斜效果，并按照最近使用顺序排列。此外，本次版本还修复了通知与启动台交互、文件夹重命名、文件管理器属性窗口以及视频播放器等方面的问题。\n\nLingmo OS 5.0 26b08（Lithium）持续完善桌面体验与系统基础设施，为后续版本迭代奠定基础。"

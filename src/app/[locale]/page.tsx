@@ -223,14 +223,14 @@ export default function HomePage() {
                 <NewsCoverSvg variant={i} />
                 <div className="p-5">
                   <p className="text-xs text-muted dark:text-muted-dark">
-                    November 28, 2026
+                    December 17, 2026
                   </p>
                   <h3 className="mt-2 font-semibold">
-                    Lingmo OS 5.0 26b08 (Lithium)
+                    Lingmo OS 5.0 26b09 (Lithium)
                   </h3>
                   <p className="mt-1 text-sm text-muted dark:text-muted-dark line-clamp-2">
-                    Introducing new desktop features, Stage Manager improvements,
-                    system updates and application enhancements.
+                    Four new native apps, liquid glass and spring motion in the SDK,
+                    the first Stage Manager slice and a repaired ISO build pipeline.
                   </p>
                 </div>
               </Card>
