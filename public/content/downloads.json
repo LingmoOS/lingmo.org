@@ -1,48 +1,100 @@
 {
-  "latest": "26b08",
+  "latest": "26b09",
   "editions": [
-    { "id": "standard", "name": "Standard", "recommended": true, "available": true },
-    { "id": "full", "name": "Full", "recommended": false, "available": false },
-    { "id": "lite", "name": "Lite", "recommended": false, "available": false }
+    {
+      "id": "standard",
+      "name": "Standard",
+      "recommended": true,
+      "available": true
+    },
+    {
+      "id": "full",
+      "name": "Full",
+      "recommended": false,
+      "available": false
+    },
+    {
+      "id": "lite",
+      "name": "Lite",
+      "recommended": false,
+      "available": false
+    }
   ],
   "architectures": [
-    { "id": "x86_64", "label": "x86_64", "available": true, "recommended": true },
-    { "id": "arm64", "label": "ARM64", "available": false, "badge": "Coming Soon" },
-    { "id": "loongarch", "label": "LoongArch", "available": false, "badge": "Coming Soon" }
+    {
+      "id": "x86_64",
+      "label": "x86_64",
+      "available": true,
+      "recommended": true
+    },
+    {
+      "id": "arm64",
+      "label": "ARM64",
+      "available": false,
+      "badge": "Coming Soon"
+    },
+    {
+      "id": "loongarch",
+      "label": "LoongArch",
+      "available": false,
+      "badge": "Coming Soon"
+    }
   ],
   "versions": [
     {
-      "version": "26b08",
+      "version": "26b09",
       "type": "beta",
-      "releaseDate": "2026-11-28",
+      "releaseDate": "2026-12-17",
       "edition": "standard",
       "architectures": {
         "x86_64": {
           "available": true,
-          "size": "3.3 GB",
+          "size": "3.29 GB",
           "iso": "",
-          "sha256": "f87640b590cee1fda082bbe19919ff025d0d0db8096fa9c2df7aaacb22d6aa2e",
+          "sha256": "f4185306101cc89da24328050aa3d3a35f6ec03a72157006b67243f8adf87494",
           "torrent": "",
-          "sourceforge": "https://sourceforge.net/projects/lingmo-os/files/release/iso/lithium/26b08/lingmoOS-5.0-unstable-26b08-desktop-amd64.iso/download"
+          "oneDrive": "https://1drv.ms/f/c/66ff153d0c4582c9/IgCnxZNhEffjS5VTUh-r8lixAcOKnjtpejcoTTHDryUIVQw?e=xj3wXR",
+          "googleDrive": "https://drive.google.com/drive/folders/1DM5m9BISfVXHwtkzs94XK4ff1FujQaUA?usp=drive_link"
         },
-        "arm64": { "available": false },
-        "loongarch": { "available": false }
+        "arm64": {
+          "available": false
+        },
+        "loongarch": {
+          "available": false
+        }
       },
-      "releaseNotes": "",
+      "releaseNotes": "/releases/26b09",
       "installationGuide": "/docs/install",
       "systemRequirements": "/docs/system-requirements",
       "mirrors": "/downloads/mirrors",
-"reportIssue": "https://github.com/LingmoOS"
+      "reportIssue": "https://github.com/LingmoOS"
     }
   ],
   "historicalVersions": [
-    { "version": "5.0-26b07", "date": "2025-11-12", "type": "nightly" },
-    { "version": "5.0-26b04", "date": "2025-11-10", "type": "nightly" },
-    { "version": "3.0.5", "date": "2025-11-02", "type": "stable" }
+    {
+      "version": "5.0-26b08",
+      "date": "2026-11-28",
+      "type": "beta"
+    },
+    {
+      "version": "5.0-26b07",
+      "date": "2026-11-12",
+      "type": "beta"
+    },
+    {
+      "version": "5.0-26b04",
+      "date": "2025-11-10",
+      "type": "nightly"
+    },
+    {
+      "version": "3.0.5",
+      "date": "2025-11-02",
+      "type": "stable"
+    }
   ],
   "quickLinks": {
-    "sha256": "",
-    "releaseNotes": "",
+    "sha256": "https://1drv.ms/f/c/66ff153d0c4582c9/IgCnxZNhEffjS5VTUh-r8lixAcOKnjtpejcoTTHDryUIVQw?e=xj3wXR",
+    "releaseNotes": "/releases/26b09",
     "installationGuide": "/docs/install",
     "systemRequirements": "/docs/system-requirements",
     "mirrors": "/downloads/mirrors",

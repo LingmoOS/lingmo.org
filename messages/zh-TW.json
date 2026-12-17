@@ -94,7 +94,11 @@
     "officialSource": "官方源",
     "bootableUsbTitle": "製作開機隨身碟",
     "bootableUsbDescription": "在 Linux、Windows 或 macOS 上把映像寫入隨身碟，步驟與校驗方法見此頁。",
-    "bootableUsbCta": "查看製作步驟"
+    "bootableUsbCta": "查看製作步驟",
+    "openDownloadPage": "開啟下載頁",
+    "sourceHint": "兩個來源皆為網盤資料夾，請在開啟的頁面中選取 ISO 與 sha256sum.txt。",
+    "folderOpened": "已開啟下載資料夾。",
+    "folderHint": "請在頁面中選取 ISO 映像與 sha256sum.txt，下載後校驗完整性。"
   },
   "about": {
     "pageTitle": "關於 Lingmo OS",

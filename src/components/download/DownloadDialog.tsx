@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Download, CheckCircle2, ExternalLink, AlertCircle } from "lucide-react";
+import { X, CheckCircle2, ExternalLink, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import type { DownloadConfig, ArchInfo } from "@/types";
@@ -30,7 +30,7 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedEdition, setSelectedEdition] = useState<string>("");
   const [selectedArch, setSelectedArch] = useState<string>("");
-  const [source, setSource] = useState<"official" | "sourceforge">("official");
+  const [source, setSource] = useState<"oneDrive" | "googleDrive">("oneDrive");
   const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
     setSelectedEdition(defaultEdition);
     const version = config.versions.find((v) => v.edition === defaultEdition) || config.versions[0];
     const archInfo = version?.architectures[finalArch];
-    setSource(archInfo?.iso ? "official" : archInfo?.sourceforge ? "sourceforge" : "official");
+    setSource(archInfo?.oneDrive ? "oneDrive" : archInfo?.googleDrive ? "googleDrive" : "oneDrive");
     setStep(1);
     setDownloading(false);
   }, [open, config]);
@@ -54,18 +54,16 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
   const archInfo = versionInfo?.architectures[selectedArch] as ArchInfo | undefined;
   const canDownload = !!edition?.available && !!archObj?.available && !!archInfo?.available;
 
+  const sourceUrl = source === "googleDrive" ? archInfo?.googleDrive : archInfo?.oneDrive;
+
   const handleDownload = useCallback(() => {
-    const url = source === "sourceforge" ? archInfo?.sourceforge : archInfo?.iso;
-    if (!canDownload || !url) return;
+    // Both links point at a shared folder, not a direct ISO: open the folder
+    // in a new tab so the user can pick the image and its checksum file.
+    if (!canDownload || !sourceUrl) return;
     setDownloading(true);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    window.open(sourceUrl, "_blank", "noopener,noreferrer");
     setStep(2);
-  }, [canDownload, archInfo, source]);
+  }, [canDownload, sourceUrl]);
 
   useEffect(() => {
     if (step === 2 && downloading) {
@@ -186,32 +184,33 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
                     <h3 className="text-sm font-medium text-muted dark:text-muted-dark mb-3">{t("source")}</h3>
                     <div className="grid grid-cols-2 gap-3">
                       <button
-                        onClick={() => setSource("official")}
-                        disabled={!archInfo?.iso}
+                        onClick={() => setSource("oneDrive")}
+                        disabled={!archInfo?.oneDrive}
                         className={cn(
                           "rounded-xl border p-4 text-left transition-all duration-150",
-                          source === "official" && archInfo?.iso
+                          source === "oneDrive" && archInfo?.oneDrive
                             ? "border-primary bg-primary/5 dark:bg-primary/10"
                             : "border-border dark:border-border-dark hover:border-primary/40",
-                          !archInfo?.iso && "opacity-40 cursor-not-allowed"
+                          !archInfo?.oneDrive && "opacity-40 cursor-not-allowed"
                         )}
                       >
-                        <p className="font-medium">{t("officialSource")}</p>
+                        <p className="font-medium">OneDrive</p>
                       </button>
                       <button
-                        onClick={() => setSource("sourceforge")}
-                        disabled={!archInfo?.sourceforge}
+                        onClick={() => setSource("googleDrive")}
+                        disabled={!archInfo?.googleDrive}
                         className={cn(
                           "rounded-xl border p-4 text-left transition-all duration-150",
-                          source === "sourceforge" && archInfo?.sourceforge
+                          source === "googleDrive" && archInfo?.googleDrive
                             ? "border-primary bg-primary/5 dark:bg-primary/10"
                             : "border-border dark:border-border-dark hover:border-primary/40",
-                          !archInfo?.sourceforge && "opacity-40 cursor-not-allowed"
+                          !archInfo?.googleDrive && "opacity-40 cursor-not-allowed"
                         )}
                       >
-                        <p className="font-medium">SourceForge</p>
+                        <p className="font-medium">Google Drive</p>
                       </button>
                     </div>
+                    <p className="mt-3 text-xs text-muted dark:text-muted-dark">{t("sourceHint")}</p>
                   </section>
 
                   <div className="flex items-center justify-between border-t border-border dark:border-border-dark pt-4">
@@ -220,11 +219,11 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
                     </Button>
                     <Button
                       variant="primary"
-                      disabled={!canDownload || (source === "sourceforge" && !archInfo?.sourceforge)}
+                      disabled={!canDownload || !sourceUrl}
                       onClick={handleDownload}
                     >
-                      <Download className="mr-2 h-4 w-4" />
-                      {t("download")}
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      {t("openDownloadPage")}
                     </Button>
                   </div>
                 </div>
@@ -238,8 +237,8 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
                     >
                       <CheckCircle2 className="h-16 w-16 text-success" />
                     </motion.div>
-                    <h3 className="mt-4 text-lg font-semibold">{t("downloadStarted")}</h3>
-                    <p className="mt-1 text-sm text-muted dark:text-muted-dark">{t("downloadHint")}</p>
+                    <h3 className="mt-4 text-lg font-semibold">{t("folderOpened")}</h3>
+                    <p className="mt-1 text-sm text-muted dark:text-muted-dark">{t("folderHint")}</p>
                   </div>
 
                   <div className="rounded-xl border border-border dark:border-border-dark divide-y divide-border dark:divide-border-dark">
@@ -265,7 +264,7 @@ export function DownloadDialog({ open, onOpenChange, config }: DownloadDialogPro
                     </div>
                     <div className="flex justify-between px-4 py-2.5">
                       <span className="text-sm text-muted dark:text-muted-dark">{t("source")}</span>
-                      <span className="text-sm font-medium">{source === "official" ? t("officialSource") : "SourceForge"}</span>
+                      <span className="text-sm font-medium">{source === "oneDrive" ? "OneDrive" : "Google Drive"}</span>
                     </div>
                   </div>
 

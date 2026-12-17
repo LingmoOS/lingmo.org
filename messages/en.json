@@ -94,7 +94,11 @@
     "officialSource": "Official Source",
     "bootableUsbTitle": "Create a bootable USB drive",
     "bootableUsbDescription": "Steps and checks for writing the image to a USB drive on Linux, Windows, or macOS.",
-    "bootableUsbCta": "Read the guide"
+    "bootableUsbCta": "Read the guide",
+    "openDownloadPage": "Open download page",
+    "sourceHint": "Both sources are cloud-drive folders. Pick the ISO and sha256sum.txt in the opened page.",
+    "folderOpened": "Download folder opened.",
+    "folderHint": "Select the ISO image and sha256sum.txt, then verify the checksum after downloading."
   },
   "about": {
     "pageTitle": "About Lingmo OS",

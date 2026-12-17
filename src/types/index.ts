@@ -30,6 +30,10 @@ export interface ArchInfo {
   iso?: string;
   sha256?: string;
   torrent?: string;
+  // Cloud-drive folder links for this release. These open a folder page where
+  // the ISO and sha256sum.txt are selected, rather than a direct ISO download.
+  oneDrive?: string;
+  googleDrive?: string;
   sourceforge?: string;
 }
 

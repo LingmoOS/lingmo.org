@@ -94,7 +94,11 @@
     "officialSource": "公式ソース",
     "bootableUsbTitle": "起動用 USB メモリの作成",
     "bootableUsbDescription": "Linux、Windows、macOS でイメージを USB メモリに書き込む手順と検証方法はこちら。",
-    "bootableUsbCta": "手順を見る"
+    "bootableUsbCta": "手順を見る",
+    "openDownloadPage": "ダウンロードページを開く",
+    "sourceHint": "どちらのソースもクラウドドライブのフォルダーです。開いたページで ISO と sha256sum.txt を選択してください。",
+    "folderOpened": "ダウンロードフォルダーを開きました。",
+    "folderHint": "ページで ISO イメージと sha256sum.txt を選び、ダウンロード後にチェックサムを検証してください。"
   },
   "about": {
     "pageTitle": "Lingmo OS について",

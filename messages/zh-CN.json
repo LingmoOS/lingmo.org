@@ -94,7 +94,11 @@
     "officialSource": "官方源",
     "bootableUsbTitle": "制作启动盘",
     "bootableUsbDescription": "在 Linux、Windows 或 macOS 上把镜像写入 U 盘，步骤与校验方法见此页。",
-    "bootableUsbCta": "查看制作步骤"
+    "bootableUsbCta": "查看制作步骤",
+    "openDownloadPage": "打开下载页",
+    "sourceHint": "两个来源均为网盘文件夹，请在打开的页面中选择 ISO 与 sha256sum.txt。",
+    "folderOpened": "已打开下载文件夹。",
+    "folderHint": "请在页面中选择 ISO 镜像与 sha256sum.txt，下载后校验完整性。"
   },
   "about": {
     "pageTitle": "关于 Lingmo OS",
